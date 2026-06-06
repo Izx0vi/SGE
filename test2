@@ -1,0 +1,426 @@
+-- ====================================================
+--     SUPER GOD EXECUTOR VISUAL PANEL (V3.1 - PERFECT)
+-- ====================================================
+
+local CoreGui = game:GetService("CoreGui")
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "SuperGodExecutor"
+ScreenGui.Parent = CoreGui
+ScreenGui.ResetOnSpawn = false
+
+-- ====================================================
+--            CONTAINER UTAMA (DENGAN BORDER PUTIH)
+-- ====================================================
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(5, 5, 5)
+MainFrame.BorderColor3 = Color3.fromRGB(255, 255, 255) -- Garis batas sudut warna putih
+MainFrame.BorderSizePixel = 2                          -- Ketebalan border putih
+MainFrame.Position = UDim2.new(0.3, 0, 0.25, 0)
+MainFrame.Size = UDim2.new(0, 520, 0, 360)
+MainFrame.Active = true
+MainFrame.Draggable = true 
+
+-- Ikon Minimized Bulat (Bertuliskan "UI")
+local MinimizedIcon = Instance.new("TextButton")
+MinimizedIcon.Parent = ScreenGui
+MinimizedIcon.BackgroundColor3 = Color3.fromRGB(200, 70, 70)
+MinimizedIcon.Position = UDim2.new(0.1, 0, 0.1, 0)
+MinimizedIcon.Size = UDim2.new(0, 50, 0, 50)
+MinimizedIcon.Font = Enum.Font.SourceSansBold
+MinimizedIcon.Text = "UI"                              -- Nama diubah jadi UI sesuai request
+MinimizedIcon.TextColor3 = Color3.fromRGB(255, 255, 255)
+MinimizedIcon.TextSize = 16
+MinimizedIcon.Visible = false
+MinimizedIcon.Active = true
+MinimizedIcon.Draggable = true
+Instance.new("UICorner", MinimizedIcon).CornerRadius = UDim.new(1, 0)
+
+-- Border putih tipis untuk logo UI biar senada
+local UIBorder = Instance.new("UIStroke", MinimizedIcon)
+UIBorder.Color = Color3.fromRGB(255, 255, 255)
+UIBorder.Thickness = 1.5
+
+MinimizedIcon.MouseButton1Click:Connect(function()
+    MinimizedIcon.Visible = false
+    MainFrame.Visible = true
+end)
+
+-- ====================================================
+--        SISTEM UTAMA KONTROL POJOK KANAN ATAS
+-- ====================================================
+-- Tombol ini ditaruh langsung di MainFrame agar selalu ada di layar mana pun
+
+local TopCloseBtn = Instance.new("TextButton", MainFrame)
+TopCloseBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+TopCloseBtn.Position = UDim2.new(1, -30, 0, 6)
+TopCloseBtn.Size = UDim2.new(0, 24, 0, 24)
+TopCloseBtn.Font = Enum.Font.SourceSansBold
+TopCloseBtn.Text = "X"
+TopCloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+TopCloseBtn.TextSize = 14
+TopCloseBtn.ZIndex = 10 -- Memastikan selalu berada di paling depan
+
+local TopMinimizeBtn = Instance.new("TextButton", MainFrame)
+TopMinimizeBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+TopMinimizeBtn.Position = UDim2.new(1, -60, 0, 6)
+TopMinimizeBtn.Size = UDim2.new(0, 24, 0, 24)
+TopMinimizeBtn.Font = Enum.Font.SourceSansBold
+TopMinimizeBtn.Text = "-"
+TopMinimizeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+TopMinimizeBtn.TextSize = 14
+TopMinimizeBtn.ZIndex = 10
+
+-- Fungsi fungsionalitas tombol global
+TopCloseBtn.MouseButton1Click:Connect(function() 
+    ScreenGui:Destroy() 
+end)
+
+TopMinimizeBtn.MouseButton1Click:Connect(function() 
+    MainFrame.Visible = false
+    MinimizedIcon.Visible = true 
+end)
+
+-- Tiga Lapar Kerja Utama
+local WelcomeFrame = Instance.new("Frame", MainFrame)
+local LobbyFrame = Instance.new("Frame", MainFrame)
+local HubFrame = Instance.new("Frame", MainFrame)
+
+-- ====================================================
+--            LAYAR 1: OPENING (WELCOME)
+-- ====================================================
+WelcomeFrame.Size = UDim2.new(1, 0, 1, 0)
+WelcomeFrame.BackgroundColor3 = Color3.fromRGB(5, 5, 5)
+WelcomeFrame.BorderSizePixel = 0
+WelcomeFrame.Visible = true
+
+local WelcomeText = Instance.new("TextLabel", WelcomeFrame)
+WelcomeText.Size = UDim2.new(1, 0, 1, 0)
+WelcomeText.BackgroundTransparency = 1
+WelcomeText.Font = Enum.Font.SourceSansBold
+WelcomeText.Text = "Welcome izx0vi :)"
+WelcomeText.TextColor3 = Color3.fromRGB(255, 255, 255)
+WelcomeText.TextSize = 24
+
+-- ====================================================
+--            LAYAR 2: LOBBY PROFILE
+-- ====================================================
+LobbyFrame.Size = UDim2.new(1, 0, 1, 0)
+LobbyFrame.BackgroundColor3 = Color3.fromRGB(5, 5, 5)
+LobbyFrame.BorderSizePixel = 0
+LobbyFrame.Visible = false
+
+-- Sidebar Kiri
+local Sidebar = Instance.new("Frame", LobbyFrame)
+Sidebar.Size = UDim2.new(0, 150, 1, 0)
+Sidebar.BackgroundColor3 = Color3.fromRGB(5, 5, 5)
+Sidebar.BorderSizePixel = 0
+
+local SepLine = Instance.new("Frame", Sidebar)
+SepLine.Size = UDim2.new(0, 3, 1, 0)
+SepLine.Position = UDim2.new(1, 0, 0, 0)
+SepLine.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+SepLine.BorderSizePixel = 0
+
+local SidebarSGEBtn = Instance.new("TextButton", Sidebar)
+SidebarSGEBtn.Size = UDim2.new(1, -5, 0, 50)
+SidebarSGEBtn.Position = UDim2.new(0, 5, 0, 10)
+SidebarSGEBtn.BackgroundTransparency = 1
+SidebarSGEBtn.Font = Enum.Font.SourceSansBold
+SidebarSGEBtn.Text = "SGE"
+SidebarSGEBtn.TextColor3 = Color3.fromRGB(200, 30, 30)
+SidebarSGEBtn.TextSize = 35
+SidebarSGEBtn.TextXAlignment = Enum.TextXAlignment.Left
+
+local Underline = Instance.new("Frame", Sidebar)
+Underline.Size = UDim2.new(1, 0, 0, 3)
+Underline.Position = UDim2.new(0, 0, 0, 60)
+Underline.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Underline.BorderSizePixel = 0
+
+-- Area Profil Kanan
+local ProfileArea = Instance.new("Frame", LobbyFrame)
+ProfileArea.Size = UDim2.new(1, -160, 1, 0)
+ProfileArea.Position = UDim2.new(0, 160, 0, 0)
+ProfileArea.BackgroundTransparency = 1
+
+local AvatarFrame = Instance.new("Frame", ProfileArea)
+AvatarFrame.Size = UDim2.new(0, 120, 0, 120)
+AvatarFrame.Position = UDim2.new(0, 10, 0, 45)
+AvatarFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+AvatarFrame.BorderColor3 = Color3.fromRGB(100, 0, 150) -- Border ungu
+AvatarFrame.BorderSizePixel = 3
+
+local AvatarImage = Instance.new("ImageLabel", AvatarFrame)
+AvatarImage.Size = UDim2.new(1, 0, 1, 0)
+AvatarImage.BackgroundTransparency = 1
+if LocalPlayer then
+    AvatarImage.Image = "https://www.roblox.com/headshot-thumbnail/image?userId="..LocalPlayer.UserId.."&width=150&height=150&format=png"
+end
+
+local ProfileName = Instance.new("TextLabel", ProfileArea)
+ProfileName.Size = UDim2.new(0, 120, 0, 20)
+ProfileName.Position = UDim2.new(0, 10, 0, 175)
+ProfileName.BackgroundTransparency = 1
+ProfileName.Font = Enum.Font.SourceSans
+ProfileName.Text = LocalPlayer and LocalPlayer.Name or "Izx0vi_Oficial"
+ProfileName.TextColor3 = Color3.fromRGB(200, 70, 70)
+ProfileName.TextSize = 16
+
+-- List Info Profil
+local function createInfoLine(yPos, text, color)
+    local lbl = Instance.new("TextLabel", ProfileArea)
+    lbl.Size = UDim2.new(0, 200, 0, 20)
+    lbl.Position = UDim2.new(0, 150, 0, yPos)
+    lbl.BackgroundTransparency = 1
+    lbl.Font = Enum.Font.SourceSans
+    lbl.Text = text
+    lbl.TextColor3 = color
+    lbl.TextSize = 15
+    lbl.TextXAlignment = Enum.TextXAlignment.Left
+end
+
+local cPurple = Color3.fromRGB(130, 80, 180)
+local cBlue = Color3.fromRGB(80, 100, 200)
+local cRed = Color3.fromRGB(200, 70, 70)
+
+createInfoLine(45, "Status: Admin", cPurple)
+createInfoLine(65, "Real Name: xxxxx", cBlue)
+createInfoLine(85, "Country: Indonesian 🇮🇩", cRed)
+createInfoLine(105, "Location: xxxxx", cPurple)
+createInfoLine(125, "Region: Jawa Barat", cPurple)
+createInfoLine(145, "Capital: JAKARTA", cPurple)
+createInfoLine(165, "City: Bekasi", cPurple)
+createInfoLine(185, "UID: " .. (LocalPlayer and tostring(LocalPlayer.UserId) or "xxxxx"), cPurple)
+createInfoLine(205, "Age: xxxxx", cPurple)
+
+
+-- ====================================================
+--            LAYAR 3: HUB UTAMA (SGE DASHBOARD)
+-- ====================================================
+HubFrame.Size = UDim2.new(1, 0, 1, 0)
+HubFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+HubFrame.BorderSizePixel = 0
+HubFrame.Visible = false
+
+local Title = Instance.new("TextLabel", HubFrame)
+Title.BackgroundColor3 = Color3.fromRGB(40, 35, 35)
+Title.Position = UDim2.new(0, 0, 1, -40)
+Title.Size = UDim2.new(0, 260, 0, 40)
+Title.Font = Enum.Font.SourceSansBold
+Title.Text = " SUPER GOD EXECUTOR !!!!"
+Title.TextColor3 = Color3.fromRGB(200, 70, 70)
+Title.TextSize = 18
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+-- Navigasi Internal di Hub (Digeser ke kiri sedikit biar gak tabrakan sama X dan - utama)
+local PageToggleBtn = Instance.new("TextButton", HubFrame)
+PageToggleBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+PageToggleBtn.Position = UDim2.new(1, -125, 0, 6)
+PageToggleBtn.Size = UDim2.new(0, 50, 0, 24)
+PageToggleBtn.Text = "Ccn 2"
+PageToggleBtn.TextColor3 = Color3.fromRGB(255, 255, 0)
+PageToggleBtn.Font = Enum.Font.SourceSansBold
+PageToggleBtn.TextSize = 12
+
+local ExecToggleBtn = Instance.new("TextButton", HubFrame)
+ExecToggleBtn.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+ExecToggleBtn.Position = UDim2.new(1, -200, 0, 6)
+ExecToggleBtn.Size = UDim2.new(0, 70, 0, 24)
+ExecToggleBtn.Text = "Executor"
+ExecToggleBtn.TextColor3 = Color3.fromRGB(0, 255, 150)
+ExecToggleBtn.Font = Enum.Font.SourceSansBold
+ExecToggleBtn.TextSize = 12
+
+local BackToLobbyBtn = Instance.new("TextButton", HubFrame)
+BackToLobbyBtn.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+BackToLobbyBtn.Position = UDim2.new(1, -265, 0, 6)
+BackToLobbyBtn.Size = UDim2.new(0, 60, 0, 24)
+BackToLobbyBtn.Text = "Lobby"
+BackToLobbyBtn.TextColor3 = Color3.fromRGB(200, 100, 255)
+BackToLobbyBtn.Font = Enum.Font.SourceSansBold
+BackToLobbyBtn.TextSize = 12
+
+-- Logika Setup Halaman Ccn (HubFrame)
+local Halaman = {}
+local currentPage = 1
+local isExecutorMode = false
+
+local function buatTempatHalaman(pageNumber)
+    local GridFrame = Instance.new("Frame", HubFrame)
+    GridFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+    GridFrame.BackgroundTransparency = 1
+    GridFrame.Position = UDim2.new(0, 10, 0, 40)
+    GridFrame.Size = UDim2.new(0, 500, 0, 260)
+    GridFrame.Visible = (pageNumber == 1)
+
+    local UIGridLayout = Instance.new("UIGridLayout", GridFrame)
+    UIGridLayout.CellPadding = UDim2.new(0, 4, 0, 4)
+    UIGridLayout.CellSize = UDim2.new(0, 80, 0, 60)
+    
+    Halaman[pageNumber] = GridFrame
+end
+
+buatTempatHalaman(1)
+buatTempatHalaman(2)
+buatTempatHalaman(3)
+
+local function createButton(page, name, textColor, scriptFunc)
+    local Button = Instance.new("TextButton", Halaman[page])
+    Button.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    Button.BorderColor3 = Color3.fromRGB(100, 100, 100)
+    Button.BorderSizePixel = 1
+    Button.Text = name
+    Button.TextColor3 = textColor
+    Button.TextSize = 12
+    Button.TextWrapped = true
+
+    Button.MouseButton1Click:Connect(function()
+        local s, e = pcall(scriptFunc)
+        if not s then warn("[SGE Error] Gagal execute: " .. tostring(e)) end
+    end)
+end
+
+-- ====================================================
+--            MINI EXECUTOR DI HUBFRAME
+-- ====================================================
+local MiniExecFrame = Instance.new("Frame", HubFrame)
+MiniExecFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+MiniExecFrame.BorderColor3 = Color3.fromRGB(80, 80, 80)
+MiniExecFrame.Position = UDim2.new(0, 15, 0, 45)
+MiniExecFrame.Size = UDim2.new(0, 490, 0, 250)
+MiniExecFrame.Visible = false
+
+local ExecTextBox = Instance.new("TextBox", MiniExecFrame)
+ExecTextBox.BackgroundColor3 = Color3.fromRGB(5, 5, 5)
+ExecTextBox.BorderColor3 = Color3.fromRGB(50, 50, 50)
+ExecTextBox.Position = UDim2.new(0, 10, 0, 10)
+ExecTextBox.Size = UDim2.new(1, -20, 1, -55)
+ExecTextBox.ClearTextOnFocus = false
+ExecTextBox.MultiLine = true
+ExecTextBox.Text = "-- Paste script disini..."
+ExecTextBox.TextColor3 = Color3.fromRGB(0, 255, 120)
+ExecTextBox.TextSize = 12
+ExecTextBox.TextXAlignment = Enum.TextXAlignment.Left
+ExecTextBox.TextYAlignment = Enum.TextYAlignment.Top
+ExecTextBox.Font = Enum.Font.Code
+
+local RunBtn = Instance.new("TextButton", MiniExecFrame)
+RunBtn.Text = "EXECUTE"
+RunBtn.Size = UDim2.new(0, 120, 0, 30)
+RunBtn.Position = UDim2.new(1, -130, 1, -38)
+RunBtn.BackgroundColor3 = Color3.fromRGB(0, 140, 70)
+RunBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+RunBtn.MouseButton1Click:Connect(function()
+    pcall(function() assert(loadstring(ExecTextBox.Text))() end)
+end)
+
+local ClearBtn = Instance.new("TextButton", MiniExecFrame)
+ClearBtn.Text = "CLEAR"
+ClearBtn.Size = UDim2.new(0, 90, 0, 30)
+ClearBtn.Position = UDim2.new(1, -230, 1, -38)
+ClearBtn.BackgroundColor3 = Color3.fromRGB(140, 30, 30)
+ClearBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+ClearBtn.MouseButton1Click:Connect(function() ExecTextBox.Text = "" end)
+
+-- ====================================================
+--            TRANSISI & LOGIKA NAVIGASI
+-- ====================================================
+
+-- 1. Animasi Welcome ke Lobby
+task.spawn(function()
+    task.wait(1)
+    WelcomeFrame.Visible = false
+    LobbyFrame.Visible = true
+end)
+
+-- 2. Dari Lobby ke Hub Utama
+SidebarSGEBtn.MouseButton1Click:Connect(function()
+    LobbyFrame.Visible = false
+    HubFrame.Visible = true
+end)
+
+-- 3. Dari Hub kembali ke Lobby
+BackToLobbyBtn.MouseButton1Click:Connect(function()
+    HubFrame.Visible = false
+    LobbyFrame.Visible = true
+end)
+
+-- Logika Hub Switcher
+PageToggleBtn.MouseButton1Click:Connect(function()
+    if isExecutorMode then
+        isExecutorMode = false
+        MiniExecFrame.Visible = false
+        Halaman[currentPage].Visible = true
+        ExecToggleBtn.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+        return
+    end
+
+    Halaman[currentPage].Visible = false
+    if currentPage == 1 then
+        currentPage = 2; PageToggleBtn.Text = "Ccn 3"
+    elseif currentPage == 2 then
+        currentPage = 3; PageToggleBtn.Text = "Ccn 1"
+    else
+        currentPage = 1; PageToggleBtn.Text = "Ccn 2"
+    end
+    Halaman[currentPage].Visible = true
+end)
+
+ExecToggleBtn.MouseButton1Click:Connect(function()
+    if not isExecutorMode then
+        isExecutorMode = true
+        Halaman[currentPage].Visible = false
+        MiniExecFrame.Visible = true
+        ExecToggleBtn.BackgroundColor3 = Color3.fromRGB(0, 120, 70)
+    else
+        isExecutorMode = false
+        MiniExecFrame.Visible = false
+        Halaman[currentPage].Visible = true
+        ExecToggleBtn.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    end
+end)
+
+-- ====================================================
+--               DAFTAR TOMBOL SCRIPT
+-- ====================================================
+-- HALAMAN 1
+createButton(1, "Fly Gui", Color3.fromRGB(100, 100, 255), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/XNEOFF/FlyGuiV3/main/FlyGuiV3.lua"))() end)
+createButton(1, "c00lGUI", Color3.fromRGB(180, 100, 200), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/cfsmi2/c00lguiv1/refs/heads/main/Main.lua",true))() end)
+createButton(1, "Boombox", Color3.fromRGB(230, 100, 80), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/iK404/Roblox-FE-Boombox/main/FE%20Boombox.lua"))() end)
+createButton(1, "Izx0vi Gui", Color3.fromRGB(120, 100, 180), function() print("Izx0vi Gui later.") end)
+createButton(1, "animation", Color3.fromRGB(255, 0, 255), function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Anti-filing-admin-and-more-67764"))() end)
+createButton(1, "Empty", Color3.fromRGB(200, 50, 50), function() end)
+createButton(1, "Motion", Color3.fromRGB(100, 200, 150), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/GamerScripter/Vectohub/main/Key"))() end)
+createButton(1, "Calculator", Color3.fromRGB(150, 100, 180), function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Calculators-141310"))() end)
+createButton(1, "Ghosthub v1", Color3.fromRGB(100, 100, 200), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Danster206/Ghost-Hub-Danster206-/refs/heads/main/Ghost%20Hub.lua"))() end)
+createButton(1, "fe audio", Color3.fromRGB(255, 100, 0), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/3-7x/ClosedViz/refs/heads/main/l"))() end)
+createButton(1, "ghost hub keyless", Color3.fromRGB(179, 158, 181), function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Keyless-Ghost-Hub-205099"))() end)
+createButton(1, "Empty", Color3.fromRGB(200, 50, 50), function() end)
+createButton(1, "prank", Color3.fromRGB(200, 100, 50), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/BaconLord/FakeBanPrank/main/script.lua"))() end)
+createButton(1, "Meknoyu Gui", Color3.fromRGB(200, 200, 100), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/MeknoyuReal/Invisible_Gui/refs/heads/main/Meknoyu.lua"))() end)
+createButton(1, "ban hammer", Color3.fromRGB(200, 100, 50), function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-ban-hammer-131641"))() end)
+createButton(1, "Empty", Color3.fromRGB(200, 50, 50), function() end)
+createButton(1, "Empty", Color3.fromRGB(200, 50, 50), function() end)
+createButton(1, "Empty", Color3.fromRGB(200, 50, 50), function() end)
+createButton(1, "filing Gui", Color3.fromRGB(150, 100, 180), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/infyone/dex/main/main.lua"))() end)
+createButton(1, "Fe server admin", Color3.fromRGB(200, 120, 180), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/ilikeices/script/refs/heads/main/serveradmin.luau"))() end)
+createButton(1, "Keyboard by admin", Color3.fromRGB(180, 100, 180), function() print("Keyboard by admin later.") end)
+createButton(1, "Empty", Color3.fromRGB(200, 50, 50), function() end)
+createButton(1, "Empty", Color3.fromRGB(200, 50, 50), function() end)
+createButton(1, "Empty", Color3.fromRGB(200, 50, 50), function() end)
+
+-- HALAMAN 2
+createButton(2, "Cyber AI", Color3.fromRGB(0, 255, 180), function() loadstring(game:HttpGet("https://raw.githubusercontent.com/XNEOFF/FlyGuiV3/main/FlyGuiV3.lua"))() end)
+createButton(2, "userpc Hub", Color3.fromRGB(100, 255, 100), function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-userpchub-Hub-by-userpc3212-35529"))() end)
+createButton(2, "Visualizer", Color3.fromRGB(100, 200, 255), function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-TOOL-VISUALIZER-224059"))() end)
+createButton(2, "Spectate Gui", Color3.fromRGB(255, 200, 100), function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Spectate-gui-211696"))() end)
+
+for i = 1, 20 do createButton(2, "Empty P2", Color3.fromRGB(100, 100, 100), function() end) end
+for i = 1, 24 do createButton(3, "Empty P3", Color3.fromRGB(80, 80, 80), function() end) end
